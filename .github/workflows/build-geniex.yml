@@ -15,21 +15,17 @@ jobs:
           ref: release
           sparse-checkout: |
             geniex_chat_android
+            _shared
           sparse-checkout-cone-mode: false
 
       - name: Set up JDK 17
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
 
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android 34 platform and build-tools
-        run: |
-          yes | sdkmanager --licenses > /dev/null
-          sdkmanager "platforms;android-34" "build-tools;34.0.0"
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Build Debug APK
         working-directory: geniex_chat_android
@@ -42,8 +38,8 @@ jobs:
           fi
 
       - name: Upload APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: geniex-chat-debug-apk
-          path: geniex_chat_android/build/outputs/apk/debug/app-debug.apk
+          path: geniex_chat_android/**/build/outputs/apk/debug/*.apk
           if-no-files-found: error
